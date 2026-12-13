@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Liliana 💜</title>
+<style>
+  :root{
+    --rosa: #ff2d9e;
+    --violeta: #8a2dff;
+    --cian: #2de0ff;
+    --fondo: #05020a;
+    --texto: #f5f0ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--fondo);
+    color: var(--texto);
+    overflow-x:hidden;
+  }
+
+  /* ---------- Capa de estrellas de fondo ---------- */
+  #estrellas{
+    position: fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+      radial-gradient(2px 2px at 60% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 25% 90%, #fff, transparent),
+      radial-gradient(1px 1px at 50% 15%, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 100% 100%;
+    animation: titilar 3s ease-in-out infinite alternate;
+    opacity:.6;
+  }
+  @keyframes titilar{ from{opacity:.3;} to{opacity:.8;} }
+
+  .pantalla{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* IMPORTANTE: coloca aquí tus dos imágenes, con estos nombres exactos,
+     en la misma carpeta que este archivo .html */
+  #login-screen{ background-image: linear-gradient(rgba(5,2,10,.75), rgba(5,2,10,.85)), url('fondo1.jpg'); }
+  #main-screen{ background-image: linear-gradient(rgba(5,2,10,.55), rgba(5,2,10,.75)), url('fondo2.jpg'); display:none; }
+
+  .oculto{ display:none !important; }
+
+  /* ---------- LOGIN ---------- */
+  .tarjeta-login{
+    background: rgba(15,5,25,.55);
+    border: 1px solid rgba(255,45,158,.4);
+    border-radius: 18px;
+    padding: 46px 40px;
+    width: min(380px, 88vw);
+    text-align:center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 25px rgba(138,45,255,.35), 0 0 55px rgba(45,224,255,.15);
+    animation: aparecer 1.2s ease;
+  }
+  @keyframes aparecer{ from{opacity:0; transform: translateY(18px);} to{opacity:1; transform:none;} }
+
+  .tarjeta-login h1{
+    font-size: 1.5rem;
+    margin: 0 0 6px;
+    letter-spacing:.5px;
+    color: var(--texto);
+    text-shadow: 0 0 10px var(--rosa), 0 0 22px var(--violeta);
+    animation: neonPulso 2.4s ease-in-out infinite;
+  }
+  .tarjeta-login p.sub{ opacity:.75; margin:0 0 28px; font-size:.95rem; }
+
+  @keyframes neonPulso{
+    0%,100%{ text-shadow: 0 0 8px var(--rosa), 0 0 20px var(--violeta); }
+    50%{ text-shadow: 0 0 16px var(--cian), 0 0 32px var(--rosa); }
+  }
+
+  .campo{ text-align:left; margin-bottom:18px; }
+  .campo label{ display:block; font-size:.8rem; opacity:.75; margin-bottom:6px; }
+  .campo input{
+    width:100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(45,224,255,.4);
+    background: rgba(0,0,0,.35);
+    color: var(--texto);
+    font-size: 1rem;
+    outline:none;
+    transition: box-shadow .3s, border-color .3s;
+  }
+  .campo input:focus{
+    border-color: var(--cian);
+    box-shadow: 0 0 10px var(--cian), 0 0 18px rgba(45,224,255,.5);
+  }
+
+  #btn-entrar{
+    width:100%;
+    padding: 13px;
+    margin-top:6px;
+    border:none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--rosa), var(--violeta));
+    color:#fff;
+    font-size: 1rem;
+    letter-spacing:.5px;
+    cursor:pointer;
+    box-shadow: 0 0 14px rgba(255,45,158,.6);
+    transition: transform .2s, box-shadow .2s;
+  }
+  #btn-entrar:hover{ transform: translateY(-2px); box-shadow: 0 0 22px rgba(138,45,255,.8); }
+
+  #error-login{
+    color:#ff6b9d;
+    font-size:.85rem;
+    min-height: 18px;
+    margin-top: 12px;
+  }
+
+  /* ---------- PANTALLA PRINCIPAL ---------- */
+  .contenido-principal{
+    position:relative;
+    z-index:2;
+    width:min(640px, 90vw);
+    text-align:center;
+    padding: 36px 30px 44px;
+  }
+
+  #icono-latido{
+    display:inline-block;
+    font-size: 2rem;
+    margin-bottom: 6px;
+    animation: latido 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px var(--rosa));
+  }
+  @keyframes latido{
+    0%,100%{ transform: scale(1); }
+    15%{ transform: scale(1.3); }
+    30%{ transform: scale(1); }
+    45%{ transform: scale(1.22); }
+    60%{ transform: scale(1); }
+  }
+
+  #frase-poetica{
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+    opacity: .9;
+    margin: 0 0 10px;
+    color: #ffd6ec;
+    letter-spacing:.3px;
+  }
+
+  #titulo-cumple{
+    font-size: clamp(2.1rem, 6vw, 3.2rem);
+    margin: 0 0 4px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--rosa), var(--cian), var(--violeta), var(--rosa));
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: neonTitulo 4s linear infinite, brilloTexto 2.6s ease-in-out infinite;
+  }
+  @keyframes neonTitulo{ to{ background-position: 300% center; } }
+  @keyframes brilloTexto{
+    0%,100%{ filter: drop-shadow(0 0 10px var(--rosa)) drop-shadow(0 0 22px var(--violeta)); }
+    50%{ filter: drop-shadow(0 0 18px var(--cian)) drop-shadow(0 0 32px var(--rosa)); }
+  }
+
+  #fecha-cumple{
+    font-size: 1rem;
+    letter-spacing: 2px;
+    opacity:.85;
+    margin: 0 0 14px;
+    color: var(--cian);
+    text-shadow: 0 0 10px rgba(45,224,255,.6);
+  }
+
+  #linea-amor{
+    font-size: .95rem;
+    opacity:.8;
+    margin: 0 0 28px;
+    color: #ffc2e2;
+  }
+
+  .marco-carta{
+    position: relative;
+    border-radius: 18px;
+    padding: 2px;
+    background: linear-gradient(120deg, var(--rosa), var(--violeta), var(--cian), var(--rosa));
+    background-size: 300% 300%;
+    animation: girarBrillo 6s ease infinite;
+    box-shadow: 0 0 25px rgba(138,45,255,.35);
+  }
+  @keyframes girarBrillo{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+  }
+
+  .carta{
+    background: rgba(10,4,20,.72);
+    border-radius: 16px;
+    padding: 26px 24px;
+    max-height: 48vh;
+    overflow-y: auto;
+    text-align:left;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    backdrop-filter: blur(5px);
+  }
+  .carta::-webkit-scrollbar{ width:6px; }
+  .carta::-webkit-scrollbar-thumb{ background: var(--violeta); border-radius: 6px; }
+
+  /* AQUÍ va tu texto largo: reemplaza el párrafo de ejemplo dentro de #carta-texto */
+
+  /* ---------- Corazones flotantes ---------- */
+  .heart{
+    position: fixed;
+    bottom: -40px;
+    z-index:1;
+    pointer-events:none;
+    font-size: 22px;
+    text-shadow: 0 0 8px var(--rosa), 0 0 16px var(--violeta);
+    animation-name: flotar;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+  }
+  @keyframes flotar{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg) scale(.8); opacity:0; }
+    10%{ opacity:1; }
+    50%{ transform: translateY(-55vh) translateX(calc(var(--drift,20px) * .5)) rotate(12deg) scale(1.1); }
+    100%{ transform: translateY(-110vh) translateX(var(--drift,20px)) rotate(25deg) scale(.9); opacity:0; }
+  }
+
+  /* ---------- Estrellas fugaces ---------- */
+  .fugaz{
+    position: fixed;
+    top: var(--top, 10%);
+    left: -10%;
+    width: 3px; height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    z-index:1;
+    pointer-events:none;
+    box-shadow: 0 0 6px #fff, 0 0 12px var(--cian);
+    animation-name: cruzar;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .fugaz::after{
+    content:"";
+    position:absolute;
+    top:50%; right:100%;
+    width: 90px; height: 1px;
+    background: linear-gradient(to left, rgba(255,255,255,.9), transparent);
+    transform: translateY(-50%);
+  }
+  @keyframes cruzar{
+    0%{ transform: translate(0,0); opacity:0; }
+    5%{ opacity:1; }
+    90%{ opacity:1; }
+    100%{ transform: translate(130vw, 55vh); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="estrellas"></div>
+
+<!-- ================= LOGIN ================= -->
+<div class="pantalla" id="login-screen">
+  <div class="tarjeta-login">
+    <h1>Un detalle para ti</h1>
+    <p class="sub">Ingresa para abrir tu sorpresa 💌</p>
+
+    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" autocomplete="off" placeholder="Tu nombre de usuario">
+    </div>
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" placeholder="Tu contraseña">
+    </div>
+
+    <button id="btn-entrar">Entrar</button>
+    <div id="error-login"></div>
+  </div>
+</div>
+
+<!-- ================= PANTALLA PRINCIPAL ================= -->
+<div class="pantalla oculto" id="main-screen">
+  <div class="contenido-principal">
+    <span id="icono-latido">💖</span>
+    <p id="frase-poetica">Hoy el universo se detiene un poco más, porque es tu día</p>
+    <h1 id="titulo-cumple">Feliz Cumpleaños, Liliana</h1>
+    <p id="fecha-cumple">13 · DICIEMBRE</p>
+    <p id="linea-amor">Mi corazón tiene una fecha favorita, y es esta 💫</p>
+
+    <div class="marco-carta">
+      <div class="carta">
+        <div id="carta-texto">
+          <p>Para ti, mi niña. Feliz cumpleaños. ❤️</p>
+
+          <p>Hoy, 13 de diciembre, llegó al mundo una mujer. Pero no era una mujer cualquiera... Era una mujer única, extraordinaria, sobresaliente, capaz, valiente y con una lealtad que merece ser admirada. Una mujer que, sin saberlo, estaba destinada a convertirse en alguien muy especial para muchas personas y, especialmente, para mí.</p>
+
+          <p>Hoy el mundo tuvo una razón más para sonreír, porque llegó a la vida una persona como tú. Alguien con una esencia propia, con una manera de ser que la hace diferente entre millones de personas. Alguien que tiene una luz que no necesita competir con ninguna otra para sobresalir.</p>
+
+          <p>Hoy, para muchos, quizás sea un día más en el calendario, una fecha que transcurre como cualquier otra. Pero para mí, y para todos aquellos que tenemos la dicha de conocerte, quererte y amarte, es una fecha que merece ser recordada. Es el aniversario de la llegada de una persona maravillosa a este mundo. Una persona cuya existencia, aunque quizás no siempre lo note, deja huellas en los corazones de quienes tienen la fortuna de coincidir con ella.</p>
+
+          <p>Y quién lo diría, mi niña... Aquí estoy, compartiendo contigo otro cumpleaños. Quizás no de la manera presencial que me gustaría, quizás sin poder estar frente a ti, abrazarte, mirarte a los ojitos y decirte personalmente cuánto significas para mí. Pero estoy aquí, intentando que cada palabra, cada detalle y cada pequeño gesto que nazca de mi corazón pueda acercarte un poquito de todo el amor que quisiera darte.</p>
+
+          <p>Porque si algo tengo claro es que no necesito tenerte delante para recordarte lo importante que eres para mí.</p>
+
+          <p>Mi niña, hoy 13 de diciembre quiero pedirte algo: regálate una pausa. Detente un momento, respira profundamente y mira todo el camino que has recorrido para llegar hasta aquí.</p>
+
+          <p>Mira cuánto has vivido, cuánto has soportado y cuántas veces has tenido que encontrar fuerzas incluso cuando sentías que ya no te quedaban.</p>
+
+          <p>Sé que no todo ha sido bonito. Sé que existen errores, momentos difíciles, heridas que todavía duelen, recuerdos que pesan y batallas que quizás nadie más conoce. Sé que hay días en los que tu propia cabecita puede convertirse en un lugar complicado, en el que los pensamientos no te dejan descansar y en el que, a veces, puedes llegar a sentirte sola, incomprendida o cansada de tantas cosas.</p>
+
+          <p>Pero también quiero que recuerdes algo: tu historia no está construida únicamente por aquello que te hizo llorar. También está llena de momentos únicos, sonrisas sinceras, pequeñas victorias, personas que te quieren, experiencias que te hicieron feliz y recuerdos que, aunque el tiempo avance, permanecerán contigo para siempre.</p>
+
+          <p>Y, sobre todo, está construida por una niña que, a pesar de todo, siguió adelante.</p>
+
+          <p>¡Lo lograste, mi vida!</p>
+
+          <p>Quizás no llegaste hasta aquí de la manera que alguna vez imaginaste. Quizás hubo caminos que tuviste que recorrer con lágrimas en los ojos y días en los que solamente tú supiste cuánto te costaba continuar. Pero aquí estás. Un año más de vida, un año más de experiencias, un año más de aprendizajes y un año más de oportunidades para convertirte en esa mujer que tanto deseas ser.</p>
+
+          <p>Y quiero que sepas que eso me llena de un orgullo inmenso.</p>
+
+          <p>Ojalá pudieras verte, aunque fuera por un instante, desde mis ojos. Ojalá pudieras reconocer todas esas cosas bonitas que yo puedo apreciar en ti. Porque a veces somos demasiado duros con nosotros mismos y olvidamos que también somos merecedores de cariño, paciencia, comprensión y admiración.</p>
+
+          <p>Tú también mereces celebrar tus pequeños logros. Mereces sentirte orgullosa de ti, descansar sin culpa, sonreír sin miedo y disfrutar de la vida sin tener que demostrarle constantemente a nadie lo mucho que vales.</p>
+
+          <p>No tienes que ser fuerte todos los días, mi niña. No tienes que tener todas las respuestas ni resolverlo todo de inmediato. También tienes derecho a equivocarte, a llorar, a detenerte y a volver a intentarlo. Tu valor no disminuye por los días difíciles que puedas atravesar.</p>
+
+          <p>Y si algún día vuelves a olvidar lo maravillosa que eres, espero que puedas recordar estas palabras.</p>
+
+          <p>Te amo, mi vida.</p>
+
+          <p>Y si me permites, quiero hablarte un poquito de lo que significa esta fecha para mí.</p>
+
+          <p>Es curioso pensar que, entre tantos días que tiene un año, entre tantos lugares que existen en este planeta y entre tantos millones de personas que caminan por él, hubo un 13 de diciembre en el que el universo recibió tu llegada.</p>
+
+          <p>Me gusta imaginar que las estrellas siguieron brillando aquella noche, que las constelaciones permanecieron en su lugar y que el tiempo continuó su curso, sin saber que acababa de nacer alguien que, muchos años después, llegaría a significar tanto para otra persona.</p>
+
+          <p>Porque así es la vida, ¿no crees? A veces parece que somos pequeños puntos en un universo inmenso, siguiendo caminos que desconocemos, hasta que un día nuestras historias se cruzan con las de alguien que les da un significado diferente.</p>
+
+          <p>Y entre tantas coincidencias, entre tantos caminos posibles, tuve la fortuna de coincidir contigo.</p>
+
+          <p>Por eso, para mí, el 13 de diciembre no es solamente la fecha de tu cumpleaños. Es también una fecha que me recuerda que el mundo, en algún momento, decidió regalarle tu existencia a quienes hoy tienen la dicha de amarte. Y que, entre todos esos regalos que la vida puede ofrecer, yo recibí uno muy especial: la oportunidad de conocerte y tenerte en mi vida.</p>
+
+          <p>Mi reina, deseo de todo corazón que este nuevo año que comienza para ti esté lleno de cosas bonitas. Que puedas alcanzar cada una de tus metas, cumplir tus sueños, conquistar tus aspiraciones y descubrir nuevas razones para sonreír.</p>
+
+          <p>Deseo que la vida sea más amable contigo, que te permita sanar aquello que todavía duele y que te devuelva en momentos hermosos toda la felicidad que mereces. Que nunca te falten motivos para levantarte con ilusión, personas que te abracen sinceramente y oportunidades para demostrarte a ti misma de todo lo que eres capaz.</p>
+
+          <p>Quiero verte crecer, avanzar, cumplir tus objetivos y convertirte en esa mujer que tanto sueñas ser. Y aunque todavía haya muchas páginas por escribir, estoy seguro de que te esperan capítulos maravillosos.</p>
+
+          <p>No permitas que tus errores te hagan olvidar tus virtudes, que tus malos días te hagan dudar de tu futuro ni que las dificultades te hagan pensar que no eres capaz. Ya me has demostrado que tienes una fortaleza enorme, incluso en momentos en los que quizás tú misma no has podido reconocerla.</p>
+
+          <p>Y recuerda, mi niña: no tienes que convertirte en alguien diferente para merecer amor. Eres valiosa hoy, con tus virtudes, tus defectos, tus ocurrencias, tus días buenos y tus días no tan buenos. Eres tú, y eso ya tiene un valor inmenso.</p>
+
+          <p>Te amo, mi reina. Te amo por la persona que eres, por aquello que he podido conocer de ti y por todas esas pequeñas cosas que hacen que seas Liliana y nadie más.</p>
+
+          <p>Feliz cumpleaños, mi niña hermosa.</p>
+
+          <p>Que Dios cuide tus pasos, ilumine tus caminos, proteja tu corazón y te permita vivir muchísimos cumpleaños más. Que nunca se apaguen tus sueños ni esa luz tan tuya que te hace especial.</p>
+
+          <p>Y si algún día la vida te pregunta qué tan lejos puedes llegar, espero que le respondas con cada uno de tus logros, con cada una de tus sonrisas y con cada sueño que consigas cumplir.</p>
+
+          <p>Hoy celebro tu vida, tu existencia y la maravillosa casualidad de haberte encontrado.</p>
+
+          <p>Porque si tuviera que elegir un recuerdo especial de este 13 de diciembre, sería precisamente este: saber que un día como hoy nació la mujer que, sin imaginarlo, terminaría ocupando un lugar tan bonito en mi corazón.</p>
+
+          <p>Feliz cumpleaños, mi Liliana.</p>
+
+          <p>Te amo, mi vida. Hoy, mañana y en cada uno de esos días que todavía nos quedan por descubrir. ❤️</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- Validación de login ----
+  const usuarioCorrecto = "liliana";
+  const claveCorrecta = "metal family";
+
+  const btnEntrar = document.getElementById("btn-entrar");
+  const inputUsuario = document.getElementById("usuario");
+  const inputClave = document.getElementById("clave");
+  const errorLogin = document.getElementById("error-login");
+
+  function intentarEntrar(){
+    const u = inputUsuario.value.trim().toLowerCase();
+    const c = inputClave.value.trim().toLowerCase();
+
+    if(u === usuarioCorrecto && c === claveCorrecta){
+      document.getElementById("login-screen").style.display = "none";
+      const main = document.getElementById("main-screen");
+      main.classList.remove("oculto");
+      main.style.display = "flex";
+      iniciarCorazones();
+      iniciarEstrellasFugaces();
+    } else {
+      errorLogin.textContent = "Usuario o contraseña incorrectos. Intenta de nuevo 💫";
+    }
+  }
+
+  btnEntrar.addEventListener("click", intentarEntrar);
+  inputClave.addEventListener("keyup", e => { if(e.key === "Enter") intentarEntrar(); });
+
+  // ---- Corazones flotantes ----
+  function iniciarCorazones(){
+    const emojis = ["💜","💗","✨","💫","💖","🌟","💓"];
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = Math.random()*100 + "vw";
+      h.style.setProperty("--drift", (Math.random()*140-70) + "px");
+      const duracion = 5.5 + Math.random()*6;
+      h.style.animationDuration = duracion + "s";
+      h.style.fontSize = (15 + Math.random()*20) + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), duracion*1000 + 500);
+    }, 320);
+  }
+
+  // ---- Estrellas fugaces ----
+  function iniciarEstrellasFugaces(){
+    setInterval(() => {
+      const f = document.createElement("div");
+      f.className = "fugaz";
+      f.style.setProperty("--top", Math.random()*50 + "%");
+      f.style.animationDuration = (1.4 + Math.random()*1.2) + "s";
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 3000);
+    }, 1800);
+  }
+</script>
+</body>
+</html>
